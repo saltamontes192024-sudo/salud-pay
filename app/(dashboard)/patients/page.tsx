@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { getPatients } from './actions'
 import { createPatient } from './actions'
 
@@ -92,12 +93,12 @@ export default async function PatientsPage({
           Buscar
         </button>
         {search && (
-          <a
+          <Link
             href="/patients"
             className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
           >
             Limpiar
-          </a>
+          </Link>
         )}
       </form>
 
@@ -130,12 +131,12 @@ export default async function PatientsPage({
                     {new Date(p.created_at).toLocaleDateString('es-MX')}
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <a
+                    <Link
                       href={`/patients/${p.id}`}
                       className="text-blue-600 hover:underline font-medium"
                     >
                       Ver →
-                    </a>
+                    </Link>
                   </td>
                 </tr>
               ))}

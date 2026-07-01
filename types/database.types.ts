@@ -20,6 +20,7 @@ export type Database = {
           name?: string
           created_at?: string
         }
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -43,6 +44,15 @@ export type Database = {
           full_name?: string | null
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'profiles_clinic_id_fkey'
+            columns: ['clinic_id']
+            isOneToOne: false
+            referencedRelation: 'clinics'
+            referencedColumns: ['id']
+          },
+        ]
       }
       patients: {
         Row: {
@@ -72,6 +82,22 @@ export type Database = {
           phone?: string | null
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'patients_clinic_id_fkey'
+            columns: ['clinic_id']
+            isOneToOne: false
+            referencedRelation: 'clinics'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'patients_profile_id_fkey'
+            columns: ['profile_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
       }
       appointments: {
         Row: {
@@ -101,6 +127,22 @@ export type Database = {
           status?: 'pending' | 'confirmed' | 'completed' | 'cancelled'
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'appointments_clinic_id_fkey'
+            columns: ['clinic_id']
+            isOneToOne: false
+            referencedRelation: 'clinics'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'appointments_patient_id_fkey'
+            columns: ['patient_id']
+            isOneToOne: false
+            referencedRelation: 'patients'
+            referencedColumns: ['id']
+          },
+        ]
       }
       invoices: {
         Row: {
@@ -136,6 +178,29 @@ export type Database = {
           stripe_payment_intent_id?: string | null
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'invoices_clinic_id_fkey'
+            columns: ['clinic_id']
+            isOneToOne: false
+            referencedRelation: 'clinics'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_patient_id_fkey'
+            columns: ['patient_id']
+            isOneToOne: false
+            referencedRelation: 'patients'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_appointment_id_fkey'
+            columns: ['appointment_id']
+            isOneToOne: false
+            referencedRelation: 'appointments'
+            referencedColumns: ['id']
+          },
+        ]
       }
       subscriptions: {
         Row: {
@@ -168,7 +233,25 @@ export type Database = {
           current_period_end?: string | null
           created_at?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: 'subscriptions_clinic_id_fkey'
+            columns: ['clinic_id']
+            isOneToOne: false
+            referencedRelation: 'clinics'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'subscriptions_patient_id_fkey'
+            columns: ['patient_id']
+            isOneToOne: false
+            referencedRelation: 'patients'
+            referencedColumns: ['id']
+          },
+        ]
       }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
   }
 }

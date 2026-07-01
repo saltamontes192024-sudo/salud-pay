@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 
 const statusLabel: Record<string, string> = {
@@ -52,12 +53,12 @@ export default async function AppointmentsPage() {
               {appointments.map((a) => (
                 <tr key={a.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-6 py-4">
-                    <a
-                      href={`/patients/${(a.patients as any)?.id}`}
+                    <Link
+                      href={`/patients/${a.patients?.id}`}
                       className="font-medium text-blue-600 hover:underline"
                     >
-                      {(a.patients as any)?.full_name ?? '—'}
-                    </a>
+                      {a.patients?.full_name ?? '—'}
+                    </Link>
                   </td>
                   <td className="px-6 py-4 text-gray-900">{a.service_name}</td>
                   <td className="px-6 py-4 text-gray-600">

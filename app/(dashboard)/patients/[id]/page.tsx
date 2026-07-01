@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createAppointment } from '../../appointments/actions'
@@ -53,9 +54,9 @@ export default async function PatientDetailPage({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <a href="/patients" className="text-sm text-blue-600 hover:underline">
+          <Link href="/patients" className="text-sm text-blue-600 hover:underline">
             ← Pacientes
-          </a>
+          </Link>
           <h1 className="text-2xl font-bold text-gray-900 mt-1">{patient.full_name}</h1>
           <div className="flex gap-4 mt-1 text-sm text-gray-500">
             {patient.email && <span>{patient.email}</span>}
